@@ -6,6 +6,12 @@ public/images/badges/thumbs/
 public/vendor/
 public/og/
 
+# Shell compartido sincronizado automáticamente desde GDGoC-UHU-Gateway (SSOT)
+src/components/Header.astro
+src/components/Footer.astro
+src/layouts/BaseLayout.astro
+src/styles/global.css
+
 # Dependencies
 node_modules/
 

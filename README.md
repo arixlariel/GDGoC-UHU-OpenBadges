@@ -43,6 +43,9 @@ Este repositorio (`GDGoC-UHU-OpenBadges`) despliega de forma independiente el se
 ## 2. Arquitectura del Sistema
 
 - **Hosting y Multi-Zone**: **Vercel** (proyecto dedicado `gdgoc-uhu-openbadges`, assets aislados en `/_astro-ob/*` para cero colisiones con el portal principal y despliegue automático vía GitHub Actions en cada `push` a `main`).
+- **Motor Frontend (`Astro 5` + `Tailwind CSS 4` + Web Components + Shell compartido)**:
+  - Generación estática con **Astro 5** (*Content Layer API* con `glob()` en `src/content.config.ts`), **Tailwind CSS 4** (`@tailwindcss/vite`) y **Web Components nativos** (`<theme-switcher>`, `<badge-modal>`, `<ob3-live-verifier>`).
+  - **Sin duplicación de cabecera ni pie**: `Header.astro`, `Footer.astro`, `BaseLayout.astro` y `global.css` viven exclusivamente en [`GDGoC-UHU-Gateway`](https://github.com/arixlariel/GDGoC-UHU-Gateway) y `scripts/sync-shared-shell.mjs` los sincroniza automáticamente antes de cada `dev` o `build` para mantener *Zero CLS* y una única fuente de verdad.
 - **Web de verificación Open Badges**: `https://gdguhu.com/openbadges/`
 - **Estándares emitidos en paralelo**:
   - **Open Badges 3.0 (`W3C Verifiable Credentials v2` + `BitstringStatusList`)**: Cada certificado se compila y firma automáticamente durante el build en `/api/badges/v3/<id>.json` con firma criptográfica **Ed25519** (`DataIntegrityProof` · `eddsa-rdfc-2022`), vinculada a `did:web:gdguhu.com` (`/.well-known/did.json`) y a la lista oficial firmada de revocaciones W3C (`/api/badges/status/revocations.json`).
@@ -82,6 +85,7 @@ Open Badges/
 │   └── images/
 │       └── badges/                      <-- Aquí se guardan los logo.png de las badges (512×512)
 ├── scripts/
+│   ├── sync-shared-shell.mjs            <-- Sincroniza Header, Footer, BaseLayout y global.css desde Gateway
 │   ├── issue-badge.mjs                  <-- Asistente automático para emitir certificados individuales
 │   ├── bulk-issue.mjs                   <-- Emisión masiva de certificados desde archivo .csv
 │   ├── send-emails.mjs                  <-- Envío automático vía Resend (certificados@gdguhu.com) + Gmail
@@ -91,6 +95,7 @@ Open Badges/
 │   ├── generate-ob3-key.mjs             <-- Utilidad de rotación de clave Ed25519 (did:web)
 │   └── sync-firebase-backup.mjs         <-- Copia de seguridad incremental y restauración en Firebase Firestore
 ├── src/
+│   ├── content.config.ts                <-- Esquemas Content Layer API de Astro 5 (`glob()` loaders)
 │   ├── content/
 │   │   ├── badges/                      <-- Aquí se guardan los badge.json
 │   │   │   └── publish/                 <-- Carpeta temporal para subir nuevas badges
@@ -117,7 +122,7 @@ Open Badges/
 │   └── config/
 │       ├── site.ts                      <-- Configuración del portal, LinkedIn orgId y vitrina
 │       └── revoked.json                 <-- IDs de certificados revocados oficialmente (W3C BitstringStatusList)
-├── astro.config.mjs                     <-- Configuración Astro Multi-Zone (`assets: '_astro-ob'`)
+├── astro.config.mjs                     <-- Configuración Astro 5 + `@tailwindcss/vite` (`assets: '_astro-ob'`)
 ├── vercel.json                          <-- Cabeceras CORS, caché y redirección raíz -> /openbadges/
 └── generador-local.html                 <-- Generador visual offline (gdguhu.com/openbadges/generador-local.html)
 ```

@@ -317,11 +317,11 @@ const liveVerifyConfig = {
     </div>
   </div>
 
-  <!-- Verificación Criptográfica Automática en Tiempo Real (W3C Open Badges 3.0 · Ed25519) -->
-  <div
+  <!-- Verificación Criptográfica Automática en Tiempo Real (Web Component · W3C Open Badges 3.0 · Ed25519) -->
+  <ob3-live-verifier
     id="live-ob3-verify"
     data-verify-config={JSON.stringify(liveVerifyConfig)}
-    class="no-print mt-5 max-w-2xl mx-auto"
+    class="block no-print mt-5 max-w-2xl mx-auto"
   >
     <div class="flex flex-col items-center">
       <button
@@ -405,7 +405,7 @@ const liveVerifyConfig = {
         </div>
       </div>
     </div>
-  </div>
+  </ob3-live-verifier>
 
   <!-- Barra de Acciones Inferior -->
   {!revocation && (
@@ -507,110 +507,120 @@ const liveVerifyConfig = {
     });
   }
 
-  // Verificación criptográfica automática al abrir cada certificado
-  const verifyRoot = document.getElementById('live-ob3-verify');
-  if (verifyRoot) {
-    const rawCfg = verifyRoot.getAttribute('data-verify-config');
-    const toggleBtn = document.getElementById('live-verify-toggle');
-    const detailsEl = document.getElementById('live-verify-details');
-    const chevronEl = document.getElementById('live-verify-chevron');
-    const headlineEl = document.getElementById('live-verify-headline');
-    const timeEl = document.getElementById('live-verify-time');
-    const detailTitleEl = document.getElementById('live-verify-detail-title');
-    const rerunBtn = document.getElementById('live-verify-rerun') as HTMLButtonElement | null;
-    const cryptoEl = document.getElementById('lv-cryptosuite');
-    const engineEl = document.getElementById('lv-engine');
-    const didEl = document.getElementById('lv-did');
-    const pubkeyEl = document.getElementById('lv-pubkey');
-    const revocationEl = document.getElementById('lv-revocation');
-    const hashEl = document.getElementById('lv-hash');
-    const metaEl = document.getElementById('lv-checked-meta');
+  // Verificación criptográfica automática encapsulada como Web Component (<ob3-live-verifier>)
+  class Ob3LiveVerifierElement extends HTMLElement {
+    private initialized = false;
 
-    toggleBtn?.addEventListener('click', () => {
-      if (!detailsEl) return;
-      const isHidden = detailsEl.classList.contains('hidden');
-      detailsEl.classList.toggle('hidden', !isHidden);
-      toggleBtn.setAttribute('aria-expanded', String(isHidden));
-      chevronEl?.classList.toggle('rotate-180', isHidden);
-    });
+    connectedCallback() {
+      if (this.initialized) return;
+      this.initialized = true;
 
-    const runVerification = async () => {
-      if (!rawCfg) return;
-      let cfg: LiveVerificationExpected;
-      try {
-        cfg = JSON.parse(rawCfg);
-      } catch {
-        return;
-      }
+      const rawCfg = this.getAttribute('data-verify-config');
+      const toggleBtn = this.querySelector<HTMLButtonElement>('#live-verify-toggle');
+      const detailsEl = this.querySelector<HTMLElement>('#live-verify-details');
+      const chevronEl = this.querySelector('#live-verify-chevron');
+      const headlineEl = this.querySelector<HTMLElement>('#live-verify-headline');
+      const timeEl = this.querySelector<HTMLElement>('#live-verify-time');
+      const detailTitleEl = this.querySelector<HTMLElement>('#live-verify-detail-title');
+      const rerunBtn = this.querySelector<HTMLButtonElement>('#live-verify-rerun');
+      const cryptoEl = this.querySelector<HTMLElement>('#lv-cryptosuite');
+      const engineEl = this.querySelector<HTMLElement>('#lv-engine');
+      const didEl = this.querySelector<HTMLElement>('#lv-did');
+      const pubkeyEl = this.querySelector<HTMLElement>('#lv-pubkey');
+      const revocationEl = this.querySelector<HTMLElement>('#lv-revocation');
+      const hashEl = this.querySelector<HTMLElement>('#lv-hash');
+      const metaEl = this.querySelector<HTMLElement>('#lv-checked-meta');
 
-      if (rerunBtn) rerunBtn.disabled = true;
-      toggleBtn?.setAttribute('data-state', 'checking');
-      if (headlineEl) headlineEl.textContent = 'Verificando firma criptográfica Ed25519 en tiempo real…';
-      timeEl?.classList.add('hidden');
+      toggleBtn?.addEventListener('click', () => {
+        if (!detailsEl) return;
+        const isHidden = detailsEl.classList.contains('hidden');
+        detailsEl.classList.toggle('hidden', !isHidden);
+        toggleBtn.setAttribute('aria-expanded', String(isHidden));
+        chevronEl?.classList.toggle('rotate-180', isHidden);
+      });
 
-      const res = await verifyOpenBadge3Live(cfg);
-
-      if (res.status === 'verified' && res.valid) {
-        toggleBtn?.setAttribute('data-state', 'verified');
-        if (headlineEl) headlineEl.textContent = 'Verificado en tiempo real · Firma Ed25519 auténtica';
-        if (timeEl) {
-          timeEl.textContent = `(${res.checkedAtLocal})`;
-          timeEl.classList.remove('hidden');
+      const runVerification = async () => {
+        if (!rawCfg) return;
+        let cfg: LiveVerificationExpected;
+        try {
+          cfg = JSON.parse(rawCfg);
+        } catch {
+          return;
         }
-        if (detailTitleEl) detailTitleEl.textContent = 'Credencial verificada criptográficamente en vivo';
-        if (cryptoEl) cryptoEl.textContent = `${res.cryptosuite} (Ed25519 + URDNA2015)`;
-        if (engineEl) engineEl.textContent = `${res.engine} · ${res.durationMs} ms`;
-        if (didEl) didEl.textContent = res.verificationMethod || res.did;
-        if (pubkeyEl) pubkeyEl.textContent = res.publicKeyMultibase;
-        if (revocationEl) {
-          revocationEl.textContent =
-            res.revocationStatus === 'active'
-              ? `Activo · No revocado (índice #${res.statusListIndex})`
-              : 'Comprobación no soportada por este navegador';
-        }
-        if (hashEl) hashEl.textContent = res.docHashHex;
-        if (metaEl) {
-          metaEl.textContent = `Comprobado en tu navegador a las ${res.checkedAtLocal} contra /.well-known/did.json y /api/badges/status/revocations.json`;
-        }
-      } else if (res.status === 'revoked') {
-        toggleBtn?.setAttribute('data-state', 'revoked');
-        if (headlineEl) headlineEl.textContent = 'Certificado revocado · Invalidado en lista oficial W3C';
-        if (timeEl) {
-          timeEl.textContent = `(${res.checkedAtLocal})`;
-          timeEl.classList.remove('hidden');
-        }
-        if (detailTitleEl) detailTitleEl.textContent = 'Credencial revocada oficialmente (W3C BitstringStatusList)';
-        if (cryptoEl && res.cryptosuite) cryptoEl.textContent = `${res.cryptosuite} (Ed25519 + URDNA2015)`;
-        if (engineEl && res.engine !== 'N/A') engineEl.textContent = `${res.engine} · ${res.durationMs} ms`;
-        if (didEl && res.did) didEl.textContent = res.verificationMethod || res.did;
-        if (pubkeyEl && res.publicKeyMultibase) pubkeyEl.textContent = res.publicKeyMultibase;
-        if (revocationEl) {
-          revocationEl.textContent = `REVOCADO · bit=1 en índice #${res.statusListIndex || '?'}`;
-        }
-        if (hashEl && res.docHashHex) hashEl.textContent = res.docHashHex;
-        if (metaEl) {
-          metaEl.textContent = res.reason || 'Este certificado fue revocado oficialmente por GDGoC UHU.';
-        }
-      } else if (res.status === 'unsigned') {
-        toggleBtn?.setAttribute('data-state', 'unsigned');
-        if (headlineEl) headlineEl.textContent = 'Credencial sin firma criptográfica en este entorno';
-        if (detailTitleEl) detailTitleEl.textContent = 'Firma no presente en el archivo JSON-LD';
-        if (metaEl) metaEl.textContent = res.reason || 'Entorno sin clave de firma OB3.';
-      } else {
-        toggleBtn?.setAttribute('data-state', 'invalid');
-        if (headlineEl) headlineEl.textContent = 'No se pudo verificar la firma criptográfica';
-        if (detailTitleEl) detailTitleEl.textContent = 'Error en la verificación criptográfica';
-        if (metaEl) metaEl.textContent = res.reason || 'La firma no coincide con la clave pública oficial.';
-      }
 
-      if (rerunBtn) rerunBtn.disabled = false;
-    };
+        if (rerunBtn) rerunBtn.disabled = true;
+        toggleBtn?.setAttribute('data-state', 'checking');
+        if (headlineEl) headlineEl.textContent = 'Verificando firma criptográfica Ed25519 en tiempo real…';
+        timeEl?.classList.add('hidden');
 
-    rerunBtn?.addEventListener('click', () => {
+        const res = await verifyOpenBadge3Live(cfg);
+
+        if (res.status === 'verified' && res.valid) {
+          toggleBtn?.setAttribute('data-state', 'verified');
+          if (headlineEl) headlineEl.textContent = 'Verificado en tiempo real · Firma Ed25519 auténtica';
+          if (timeEl) {
+            timeEl.textContent = `(${res.checkedAtLocal})`;
+            timeEl.classList.remove('hidden');
+          }
+          if (detailTitleEl) detailTitleEl.textContent = 'Credencial verificada criptográficamente en vivo';
+          if (cryptoEl) cryptoEl.textContent = `${res.cryptosuite} (Ed25519 + URDNA2015)`;
+          if (engineEl) engineEl.textContent = `${res.engine} · ${res.durationMs} ms`;
+          if (didEl) didEl.textContent = res.verificationMethod || res.did;
+          if (pubkeyEl) pubkeyEl.textContent = res.publicKeyMultibase;
+          if (revocationEl) {
+            revocationEl.textContent =
+              res.revocationStatus === 'active'
+                ? `Activo · No revocado (índice #${res.statusListIndex})`
+                : 'Comprobación no soportada por este navegador';
+          }
+          if (hashEl) hashEl.textContent = res.docHashHex;
+          if (metaEl) {
+            metaEl.textContent = `Comprobado en tu navegador a las ${res.checkedAtLocal} contra /.well-known/did.json y /api/badges/status/revocations.json`;
+          }
+        } else if (res.status === 'revoked') {
+          toggleBtn?.setAttribute('data-state', 'revoked');
+          if (headlineEl) headlineEl.textContent = 'Certificado revocado · Invalidado en lista oficial W3C';
+          if (timeEl) {
+            timeEl.textContent = `(${res.checkedAtLocal})`;
+            timeEl.classList.remove('hidden');
+          }
+          if (detailTitleEl) detailTitleEl.textContent = 'Credencial revocada oficialmente (W3C BitstringStatusList)';
+          if (cryptoEl && res.cryptosuite) cryptoEl.textContent = `${res.cryptosuite} (Ed25519 + URDNA2015)`;
+          if (engineEl && res.engine !== 'N/A') engineEl.textContent = `${res.engine} · ${res.durationMs} ms`;
+          if (didEl && res.did) didEl.textContent = res.verificationMethod || res.did;
+          if (pubkeyEl && res.publicKeyMultibase) pubkeyEl.textContent = res.publicKeyMultibase;
+          if (revocationEl) {
+            revocationEl.textContent = `REVOCADO · bit=1 en índice #${res.statusListIndex || '?'}`;
+          }
+          if (hashEl && res.docHashHex) hashEl.textContent = res.docHashHex;
+          if (metaEl) {
+            metaEl.textContent = res.reason || 'Este certificado fue revocado oficialmente por GDGoC UHU.';
+          }
+        } else if (res.status === 'unsigned') {
+          toggleBtn?.setAttribute('data-state', 'unsigned');
+          if (headlineEl) headlineEl.textContent = 'Credencial sin firma criptográfica en este entorno';
+          if (detailTitleEl) detailTitleEl.textContent = 'Firma no presente en el archivo JSON-LD';
+          if (metaEl) metaEl.textContent = res.reason || 'Entorno sin clave de firma OB3.';
+        } else {
+          toggleBtn?.setAttribute('data-state', 'invalid');
+          if (headlineEl) headlineEl.textContent = 'No se pudo verificar la firma criptográfica';
+          if (detailTitleEl) detailTitleEl.textContent = 'Error en la verificación criptográfica';
+          if (metaEl) metaEl.textContent = res.reason || 'La firma no coincide con la clave pública oficial.';
+        }
+
+        if (rerunBtn) rerunBtn.disabled = false;
+      };
+
+      rerunBtn?.addEventListener('click', () => {
+        runVerification();
+      });
+
       runVerification();
-    });
+    }
+  }
 
-    runVerification();
+  if (!customElements.get('ob3-live-verifier')) {
+    customElements.define('ob3-live-verifier', Ob3LiveVerifierElement);
   }
 </script>
 

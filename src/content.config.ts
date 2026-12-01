@@ -1,4 +1,5 @@
 import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
 
 const styleEnum = z.enum([
   'google',
@@ -9,7 +10,11 @@ const styleEnum = z.enum([
 ]);
 
 const badgesCollection = defineCollection({
-  type: 'data',
+  loader: glob({
+    pattern: '**/*.json',
+    base: './src/content/badges',
+    generateId: ({ entry }) => entry.replace(/\.json$/i, ''),
+  }),
   schema: z.object({
     name: z.string(),
     description: z.string(),
@@ -24,7 +29,11 @@ const badgesCollection = defineCollection({
 });
 
 const assertionsCollection = defineCollection({
-  type: 'data',
+  loader: glob({
+    pattern: '**/*.json',
+    base: './src/content/assertions',
+    generateId: ({ entry }) => entry.replace(/\.json$/i, ''),
+  }),
   schema: z.object({
     recipient: z.object({
       name: z.string(),
