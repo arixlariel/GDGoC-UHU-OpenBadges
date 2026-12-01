@@ -25,7 +25,7 @@ Bienvenido al repositorio oficial del sistema de emisión, firma criptográfica 
 
 ## 1. Integración Multi-Zone dentro de `gdguhu.com`
 
-Este repositorio (`GDGoC-UHU-OpenBadges`) despliega de forma independiente el servicio dedicado de certificados en Vercel (`gdgoc-uhu-openbadges`) y queda montado de manera transparente bajo [`https://gdguhu.com`](https://gdguhu.com) a través del portal principal **[`GDGoC-UHU-Web`](https://github.com/arixlariel/GDGoC-UHU-Web)**:
+Este repositorio (`GDGoC-UHU-OpenBadges`) despliega de forma independiente el servicio dedicado de certificados en Vercel (`gdgoc-uhu-openbadges`) y queda montado de manera transparente bajo [`https://gdguhu.com`](https://gdguhu.com) a través del portal principal **[`GDGoC-UHU-Gateway`](https://github.com/arixlariel/GDGoC-UHU-Gateway)**:
 
 | Ruta oficial en `gdguhu.com` | Servicio | Cómo se sirve |
 | :--- | :--- | :--- |
@@ -36,7 +36,7 @@ Este repositorio (`GDGoC-UHU-OpenBadges`) despliega de forma independiente el se
 | **`https://gdguhu.com/og/openbadges.png`** y **`/og/cert/<ID>.png`** | **Tarjetas Open Graph `1200×630`** en el estilo de cada diploma | Generadas automáticamente en cada build (`scripts/generate-og-images.mjs`) |
 | **`https://gdguhu.com/openbadges/generador-local.html`** | **Generador visual online/offline** de badges, certificados y `publish.json` | Publicado automáticamente en cada build desde `generador-local.html` |
 
-> La portada general de `gdguhu.com`, los eventos de Bevy, los enlaces cortos, las páginas de mantenimiento y el proxy de Cyber Trainer viven en **[`GDGoC-UHU-Web`](https://github.com/arixlariel/GDGoC-UHU-Web)**; el tema de Cyber Trainer vive en **[`GDGoC-UHU-CTFd`](https://github.com/arixlariel/GDGoC-UHU-CTFd)**.
+> La portada general de `gdguhu.com`, los eventos de Bevy, los enlaces cortos, las páginas de mantenimiento y el proxy de Cyber Trainer viven en **[`GDGoC-UHU-Gateway`](https://github.com/arixlariel/GDGoC-UHU-Gateway)**; el tema de Cyber Trainer vive en **[`GDGoC-UHU-CTFd`](https://github.com/arixlariel/GDGoC-UHU-CTFd)**.
 
 ---
 
