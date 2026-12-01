@@ -36,7 +36,7 @@ Este repositorio (`GDGoC-UHU-OpenBadges`) despliega de forma independiente el se
 | **`https://gdguhu.com/og/openbadges.png`** y **`/og/cert/<ID>.png`** | **Tarjetas Open Graph `1200×630`** en el estilo de cada diploma | Generadas automáticamente en cada build (`scripts/generate-og-images.mjs`) |
 | **`https://gdguhu.com/openbadges/generador-local.html`** | **Generador visual online/offline** de badges, certificados y `publish.json` | Publicado automáticamente en cada build desde `generador-local.html` |
 
-> La portada general de `gdguhu.com`, los eventos de Bevy, los enlaces cortos, las páginas de mantenimiento y el proxy de Cyber Trainer viven en **[`GDGoC-UHU-Gateway`](https://github.com/arixlariel/GDGoC-UHU-Gateway)**; el tema de Cyber Trainer vive en **[`GDGoC-UHU-CTFd`](https://github.com/arixlariel/GDGoC-UHU-CTFd)**.
+> La portada general de `gdguhu.com`, los eventos de Bevy, los enlaces cortos, las páginas de mantenimiento y el proxy de Cyber Trainer viven en **[`GDGoC-UHU-Gateway`](https://github.com/arixlariel/GDGoC-UHU-Gateway)**; el tema de Cyber Trainer vive en **[`GDGoC-UHU-CyberTrainer`](https://github.com/arixlariel/GDGoC-UHU-CyberTrainer)**.
 
 ---
 
