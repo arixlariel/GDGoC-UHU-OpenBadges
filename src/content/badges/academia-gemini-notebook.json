@@ -1,0 +1,16 @@
+{
+  "name": "Academia Gemini & Notebook",
+  "description": "Los asistentes recibieron una formación ideada por Google for Education en Gemini & Notebook, y posteriormente compitieron en grupo exponiendo presentaciones de 5 minutos elaboradas usando las nuevas herramientas aprendidas",
+  "image": "/images/badges/academia-gemini-notebook.png",
+  "criteria": {
+    "narrative": "Certificamos que esta persona asistió a la sesión, a las explicaciones y a la competición con éxito"
+  },
+  "tags": [
+    "Gemini",
+    "Notebook",
+    "Exposiciones",
+    "Taller"
+  ],
+  "style": "google",
+  "issuerId": "gdgoc-uhu"
+}
