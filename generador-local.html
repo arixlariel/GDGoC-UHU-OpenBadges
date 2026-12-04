@@ -1246,13 +1246,15 @@
         </div>
 
         <div class="form-group">
-          <label>ID de la badge</label>
+          <label>ID de la badge <span style="font-weight: 400;">(editable · se actualiza con el nombre)</span></label>
           <input
             type="text"
             id="badge-slug"
             class="mono"
             value="cumpleanos-feliz"
-            readonly
+            placeholder="ej: academia-gemini-notebook"
+            oninput="onBadgeSlugInput(this.value)"
+            onblur="onBadgeSlugBlur(this)"
           />
         </div>
 
@@ -1658,6 +1660,15 @@
     }
 
     const KNOWN_BADGES = {
+      'academia-gemini-notebook': {
+        name: 'Academia Gemini & Notebook',
+        description: 'Los asistentes recibieron una formación ideada por Google for Education en Gemini & Notebook, posteriormente compitieron en equipos exponiendo presentaciones de 5 minutos elaboradas usando las nuevas herramientas aprendidas',
+        image: '/images/badges/academia-gemini-notebook.png',
+        criteria: { narrative: 'Certificamos que esta persona completó las explicaciones y la competición con éxito' },
+        tags: ['Gemini', 'Notebook', 'Exposiciones', 'Taller'],
+        style: 'google',
+        issuerId: 'gdgoc-uhu',
+      },
       'capture-the-flag-reversing-de-binarios': {
         name: 'Capture The Flag - Reversing de binarios',
         description: 'Evento práctico donde los asistentes recibieron una introducción al reversing con Ghidra mediante una rápida competición individual',
@@ -2500,11 +2511,19 @@
         badgeImgEl.style.display = '';
         const rawImg = String(badgeInfo.image);
         if (rawImg.startsWith('/images/')) {
-          badgeImgEl.onerror = function () {
-            this.onerror = null;
-            this.src = 'https://gdguhu.com' + rawImg;
-          };
-          badgeImgEl.src = './public' + rawImg;
+          if (window.location.protocol === 'file:') {
+            badgeImgEl.onerror = function () {
+              this.onerror = null;
+              this.src = 'https://gdguhu.com' + rawImg;
+            };
+            badgeImgEl.src = './public' + rawImg;
+          } else {
+            badgeImgEl.onerror = function () {
+              this.onerror = null;
+              this.src = 'https://gdguhu.com' + rawImg;
+            };
+            badgeImgEl.src = rawImg;
+          }
         } else {
           badgeImgEl.src = rawImg;
         }
@@ -2816,10 +2835,49 @@
     /* ========================================================================
        10. MODO CREAR NUEVA BADGE
        ======================================================================== */
+    function getCurrentBadgeCreatorSlug() {
+      return slugify(document.getElementById('badge-slug')?.value || '') || 'nueva-badge';
+    }
+
+    function syncBadgeImageFromSlug(slug) {
+      const imgEl = document.getElementById('badge-image');
+      if (!imgEl) return;
+      const currentImg = imgEl.value.trim();
+      if (!currentImg || /^\/images\/badges\/[^/]+\.png$/i.test(currentImg)) {
+        imgEl.value = `/images/badges/${slug || 'nueva-badge'}.png`;
+      }
+    }
+
     function onBadgeNameInput(val) {
       const slug = slugify(val);
-      document.getElementById('badge-slug').value = slug;
-      document.getElementById('badge-image').value = `/images/badges/${slug || 'nueva-badge'}.png`;
+      const slugEl = document.getElementById('badge-slug');
+      if (slugEl) slugEl.value = slug;
+      syncBadgeImageFromSlug(slug);
+      updateBadgePreview();
+    }
+
+    function onBadgeSlugInput(val) {
+      const inputEl = document.getElementById('badge-slug');
+      const liveSanitized = String(val || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9-]+/g, '-')
+        .replace(/-{2,}/g, '-')
+        .replace(/^-+/, '');
+      if (inputEl && inputEl.value !== liveSanitized) {
+        inputEl.value = liveSanitized;
+      }
+      const cleanSlug = liveSanitized.replace(/-+$/, '');
+      syncBadgeImageFromSlug(cleanSlug);
+      updateBadgePreview();
+    }
+
+    function onBadgeSlugBlur(inputEl) {
+      if (!inputEl) return;
+      const cleanSlug = slugify(inputEl.value);
+      inputEl.value = cleanSlug;
+      syncBadgeImageFromSlug(cleanSlug);
       updateBadgePreview();
     }
 
@@ -2861,7 +2919,7 @@
     function previewLocalBadgeLogo(event) {
       const file = event.target.files?.[0];
       if (!file) return;
-      const slug = document.getElementById('badge-slug').value.trim() || 'nueva-badge';
+      const slug = getCurrentBadgeCreatorSlug();
       const reader = new FileReader();
       reader.onload = (ev) => {
         const dataUrl = String(ev.target.result || '');
@@ -2874,11 +2932,11 @@
     }
 
     function downloadBadgePublishFolderUncompressed() {
-      const slug = document.getElementById('badge-slug').value.trim() || 'nueva-badge';
+      const slug = getCurrentBadgeCreatorSlug();
       const obj = buildNewBadgeObject();
       saveCustomBadgeToMemory(slug, {
         ...obj,
-        image: KNOWN_BADGES[slug]?.image || './public' + obj.image,
+        image: KNOWN_BADGES[slug]?.image || obj.image,
       });
       const bundle = {
         version: 2,
@@ -2894,11 +2952,11 @@
     }
 
     function downloadBadgeJsonFile() {
-      const slug = document.getElementById('badge-slug').value.trim() || 'nueva-badge';
+      const slug = getCurrentBadgeCreatorSlug();
       const obj = buildNewBadgeObject();
       saveCustomBadgeToMemory(slug, {
         ...obj,
-        image: KNOWN_BADGES[slug]?.image || './public' + obj.image,
+        image: KNOWN_BADGES[slug]?.image || obj.image,
       });
       const content = JSON.stringify(obj, null, 2);
       const blob = new Blob([content], { type: 'application/json' });
@@ -2907,11 +2965,11 @@
     }
 
     function useCreatedBadgeForCerts() {
-      const slug = document.getElementById('badge-slug').value.trim() || 'nueva-badge';
+      const slug = getCurrentBadgeCreatorSlug();
       const obj = buildNewBadgeObject();
       saveCustomBadgeToMemory(slug, {
         ...obj,
-        image: KNOWN_BADGES[slug]?.image || './public' + obj.image,
+        image: KNOWN_BADGES[slug]?.image || obj.image,
       });
       populateBadgeSelectDropdown(slug);
       onGenericStyleChange(obj.style, false);
