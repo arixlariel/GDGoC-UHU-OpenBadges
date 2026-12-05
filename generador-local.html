@@ -259,7 +259,7 @@
       border: 1.5px solid var(--border);
       border-radius: 12px;
       box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
-      max-height: 230px;
+      max-height: 310px;
       overflow-y: auto;
       z-index: 80;
       display: none;
@@ -268,13 +268,46 @@
       display: block;
     }
     .combobox-option {
-      padding: 9px 12px;
+      padding: 8px 12px;
       cursor: pointer;
       border-bottom: 1px solid #f1f5f9;
       display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.12s;
+    }
+    .combobox-option-thumb {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+      flex-shrink: 0;
+      border-radius: 6px;
+    }
+    .combobox-option-text {
+      display: flex;
       flex-direction: column;
       gap: 2px;
-      transition: background 0.12s;
+      min-width: 0;
+    }
+    .badge-creator-preview-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      margin-bottom: 16px;
+    }
+    .badge-creator-preview-img {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 4px;
     }
     .combobox-option:last-child { border-bottom: none; }
     .combobox-option:hover, .combobox-option.active {
@@ -726,7 +759,7 @@
 
   <header class="app-header">
     <div class="brand">
-      <img src="./public/images/gdgoc-uhu-logo.jpg" onerror="this.src='https://gdguhu.com/images/gdgoc-uhu-logo.jpg'; this.onerror=null;" alt="GDGoC UHU" class="brand-logo" />
+      <img id="header-brand-logo" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="GDGoC UHU" class="brand-logo" />
       <div>
         <div class="brand-title">GDG on Campus Universidad de Huelva</div>
         <div class="brand-sub">Generador local de badges y certificados</div>
@@ -782,6 +815,7 @@
                     autocomplete="off"
                     onfocus="openBadgeDropdownMenu()"
                     oninput="onGenericBadgeInput(this.value)"
+                    onkeydown="onGenericBadgeKeyDown(event)"
                   />
                   <button type="button" class="combobox-toggle" onclick="toggleBadgeDropdownMenu(event)" title="Ver badges disponibles">
                     ▾
@@ -1081,8 +1115,8 @@
                     <div style="display:flex; align-items:center; justify-content:center; gap:18px; margin-bottom:14px;">
                       <div style="display:flex; align-items:center; gap:10px;">
                         <img
-                          src="./public/images/gdgoc-uhu-logo-rounded.png"
-                          onerror="this.src='https://gdguhu.com/images/gdgoc-uhu-logo.jpg'; this.onerror=null;"
+                          id="dp-org-logo-img"
+                          src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
                           alt="GDG on Campus UHU"
                           style="width:46px; height:46px; border-radius:12px; object-fit:cover; border:1px solid #dadce0; background:#fff;"
                         />
@@ -1094,8 +1128,7 @@
                       <div class="dp-border" style="height:34px; border-left:2px solid;"></div>
                       <img
                         id="dp-badge-img"
-                        src="./public/images/badges/cumpleanos-feliz.png"
-                        onerror="this.src='https://gdguhu.com/images/badges/cumpleanos-feliz.png'; this.onerror=null;"
+                        src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
                         alt="Badge"
                         style="width:46px; height:46px; object-fit:contain;"
                       />
@@ -1326,10 +1359,10 @@
         </div>
       </div>
 
-      <!-- Vista previa del JSON de la Badge -->
+      <!-- Vista previa de la Badge y JSON -->
       <div class="panel">
         <div class="panel-title">
-          <span>Archivo .json</span>
+          <span>Vista previa y archivo .json</span>
           <div style="display:flex; gap:8px;">
             <button type="button" class="btn btn-secondary btn-sm" onclick="copyBadgeJson()">
               Copiar .json
@@ -1337,6 +1370,21 @@
             <button type="button" class="btn btn-primary btn-sm" onclick="downloadBadgeJsonFile()">
               Descargar .json
             </button>
+          </div>
+        </div>
+        <div class="badge-creator-preview-card">
+          <img
+            id="badge-creator-logo-img"
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            alt="Logo de la badge"
+            class="badge-creator-preview-img"
+          />
+          <div style="min-width:0; flex:1;">
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <strong id="badge-creator-preview-name" style="font-size:14.5px; color:var(--text);">Cumpleaños feliz!</strong>
+              <span id="badge-creator-preview-slug" class="pill-mini mono">cumpleanos-feliz</span>
+            </div>
+            <p id="badge-creator-preview-desc" style="font-size:12px; color:var(--text-muted); margin-top:4px; line-height:1.4;"></p>
           </div>
         </div>
         <pre id="badge-json-output" class="json-code-box">{
@@ -1715,27 +1763,114 @@
       'creative-ui-jam',
     ]);
 
+    const RAW_GITHUB_PUBLIC_BASE = 'https://raw.githubusercontent.com/arixlariel/GDGoC-UHU-OpenBadges/main/public';
+
+    function normalizeBadgeAssetPath(raw) {
+      let s = String(raw || '').trim();
+      if (!s) return '';
+      if (/^(data:|blob:)/i.test(s)) return s;
+      if (/^https?:\/\/(www\.)?gdguhu\.com(\/openbadges)?\/images\//i.test(s)) {
+        return s.replace(/^https?:\/\/(www\.)?gdguhu\.com(\/openbadges)?/i, '');
+      }
+      s = s.replace(/^\.?\/?public(?=\/images\/)/i, '');
+      if (/^\.?\/?images\//i.test(s)) {
+        return '/' + s.replace(/^\.?\//, '');
+      }
+      return s;
+    }
+
+    function buildImageCandidates(rawImg) {
+      const cleaned = normalizeBadgeAssetPath(rawImg);
+      if (!cleaned) return [];
+      if (/^(data:|blob:)/i.test(cleaned)) return [cleaned];
+
+      const list = [];
+      const push = (u) => {
+        if (u && !list.includes(u)) list.push(u);
+      };
+
+      if (cleaned.startsWith('/images/')) {
+        if (window.location.protocol === 'file:') {
+          push('.' + '/public' + cleaned);
+          push('https://gdguhu.com' + cleaned);
+          push(RAW_GITHUB_PUBLIC_BASE + cleaned);
+        } else {
+          push(cleaned);
+          push('./public' + cleaned);
+          push('https://gdguhu.com' + cleaned);
+          push(RAW_GITHUB_PUBLIC_BASE + cleaned);
+        }
+      } else if (/^https?:\/\//i.test(cleaned)) {
+        push(cleaned);
+      } else {
+        push(cleaned);
+      }
+      return list;
+    }
+
+    function setImageWithFallbacks(imgEl, rawImg, extraFallback) {
+      if (!imgEl) return;
+      const candidates = buildImageCandidates(rawImg);
+      if (extraFallback) {
+        buildImageCandidates(extraFallback).forEach((u) => {
+          if (!candidates.includes(u)) candidates.push(u);
+        });
+      }
+      if (candidates.length === 0) {
+        imgEl.style.display = 'none';
+        return;
+      }
+      imgEl.style.display = '';
+      const reqId = String(Number(imgEl.dataset.imgReqId || '0') + 1);
+      imgEl.dataset.imgReqId = reqId;
+      let idx = 0;
+
+      const tryNext = () => {
+        if (imgEl.dataset.imgReqId !== reqId) return;
+        idx++;
+        if (idx >= candidates.length) {
+          imgEl.onerror = null;
+          return;
+        }
+        imgEl.src = candidates[idx];
+      };
+
+      imgEl.onerror = tryNext;
+      imgEl.onload = function () {
+        if (imgEl.dataset.imgReqId === reqId) {
+          imgEl.onerror = null;
+        }
+      };
+      imgEl.src = candidates[0];
+    }
+
     function resolveBadgeSlug(val) {
       const raw = String(val || '').trim();
       if (!raw) return '';
       if (KNOWN_BADGES[raw]) return raw;
       const lower = raw.toLowerCase();
+      const rawSlug = slugify(raw);
       for (const [id, b] of Object.entries(KNOWN_BADGES)) {
-        if (id.toLowerCase() === lower || (b.name && b.name.trim().toLowerCase() === lower)) {
+        if (
+          id.toLowerCase() === lower ||
+          (b.name && b.name.trim().toLowerCase() === lower) ||
+          (rawSlug && (slugify(id) === rawSlug || (b.name && slugify(b.name) === rawSlug)))
+        ) {
           return id;
         }
       }
-      return slugify(raw) || raw;
+      return rawSlug || raw;
     }
 
-    // Cargar badges personalizadas recordadas en localStorage (sin sobrescribir las oficiales del repositorio ni restaurar badges eliminadas)
+    // Cargar badges personalizadas recordadas en localStorage (normalizando rutas heredadas)
     try {
       const savedCustomBadges = JSON.parse(localStorage.getItem('gdgoc-uhu-custom-badges') || '{}');
       for (const k of [...Object.keys(KNOWN_BADGES), ...DEPRECATED_BADGE_IDS]) {
         delete savedCustomBadges[k];
       }
       for (const [k, v] of Object.entries(savedCustomBadges)) {
-        if (!KNOWN_BADGES[k]) {
+        if (!KNOWN_BADGES[k] && v && typeof v === 'object') {
+          if (v.image) v.image = normalizeBadgeAssetPath(v.image);
           KNOWN_BADGES[k] = v;
         }
       }
@@ -1743,6 +1878,9 @@
     } catch {}
 
     function saveCustomBadgeToMemory(slug, badgeObj) {
+      if (badgeObj && badgeObj.image) {
+        badgeObj = { ...badgeObj, image: normalizeBadgeAssetPath(badgeObj.image) };
+      }
       KNOWN_BADGES[slug] = badgeObj;
       try {
         const saved = JSON.parse(localStorage.getItem('gdgoc-uhu-custom-badges') || '{}');
@@ -1750,6 +1888,21 @@
         localStorage.setItem('gdgoc-uhu-custom-badges', JSON.stringify(saved));
       } catch {}
       populateBadgeSelectDropdown();
+    }
+
+    function getFilteredBadgeIds(filterText = '') {
+      const q = (filterText || '').toLowerCase().trim();
+      const qSlug = slugify(q);
+      const ids = Object.keys(KNOWN_BADGES);
+      if (!q) return ids;
+      return ids.filter((id) => {
+        const name = (KNOWN_BADGES[id]?.name || '').toLowerCase();
+        return (
+          id.toLowerCase().includes(q) ||
+          name.includes(q) ||
+          (qSlug && (id.toLowerCase().includes(qSlug) || slugify(name).includes(qSlug)))
+        );
+      });
     }
 
     function populateBadgeSelectDropdown(selectedSlug, filterText = '') {
@@ -1762,15 +1915,11 @@
 
       const currentVal = (inputEl ? inputEl.value : '').trim();
       const currentSlug = resolveBadgeSlug(currentVal);
-      const q = (filterText || '').toLowerCase().trim();
-      const ids = Object.keys(KNOWN_BADGES);
-      const filtered = q
-        ? ids.filter((id) => id.toLowerCase().includes(q) || (KNOWN_BADGES[id]?.name || '').toLowerCase().includes(q))
-        : ids;
+      const filtered = getFilteredBadgeIds(filterText);
 
       if (filtered.length === 0) {
-        const customSlug = resolveBadgeSlug(currentVal || q);
-        menuEl.innerHTML = `<div style="padding:10px 12px; font-size:11.5px; color:#64748b;">Badge personalizada: <strong>${escapeHtml(currentVal || q)}</strong> <span class="mono" style="font-size:11px; color:#94a3b8;">(${escapeHtml(customSlug)})</span></div>`;
+        const customSlug = resolveBadgeSlug(currentVal || filterText);
+        menuEl.innerHTML = `<div style="padding:10px 12px; font-size:11.5px; color:#64748b;">Badge personalizada: <strong>${escapeHtml(currentVal || filterText)}</strong> <span class="mono" style="font-size:11px; color:#94a3b8;">(${escapeHtml(customSlug)})</span></div>`;
         return;
       }
 
@@ -1779,13 +1928,22 @@
           const b = KNOWN_BADGES[id] || {};
           const isAct = currentSlug === id ? 'active' : '';
           return `
-            <div class="combobox-option ${isAct}" onmousedown="selectBadgeFromDropdown('${escapeHtml(id)}')">
-              <span class="combobox-option-name">${escapeHtml(b.name || id)}</span>
-              <span class="combobox-option-id">${escapeHtml(id)}</span>
+            <div class="combobox-option ${isAct}" onmousedown="event.preventDefault(); selectBadgeFromDropdown('${escapeHtml(id)}')">
+              <img class="combobox-option-thumb" data-badge-opt-img="${escapeHtml(id)}" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
+              <div class="combobox-option-text">
+                <span class="combobox-option-name">${escapeHtml(b.name || id)}</span>
+                <span class="combobox-option-id">${escapeHtml(id)}</span>
+              </div>
             </div>
           `;
         })
         .join('');
+
+      menuEl.querySelectorAll('[data-badge-opt-img]').forEach((imgEl) => {
+        const id = imgEl.getAttribute('data-badge-opt-img');
+        const imgSrc = KNOWN_BADGES[id]?.image || `/images/badges/${id}.png`;
+        setImageWithFallbacks(imgEl, imgSrc, '/images/gdgoc-uhu-logo.jpg');
+      });
     }
 
     function openBadgeDropdownMenu() {
@@ -1827,6 +1985,18 @@
       onGenericBadgeChange(resolveBadgeSlug(val));
     }
 
+    function onGenericBadgeKeyDown(e) {
+      if (e.key === 'Enter') {
+        const filtered = getFilteredBadgeIds(e.target.value);
+        if (filtered.length > 0) {
+          e.preventDefault();
+          selectBadgeFromDropdown(filtered[0]);
+        }
+      } else if (e.key === 'Escape') {
+        closeBadgeDropdownMenu();
+      }
+    }
+
     document.addEventListener('click', (e) => {
       const wrap = document.getElementById('badge-combobox-wrap');
       if (wrap && !wrap.contains(e.target)) {
@@ -1848,10 +2018,14 @@
             const bRes = await fetch(item.download_url);
             if (bRes.ok) {
               const data = await bRes.json();
+              const prevImg = KNOWN_BADGES[slug]?.image;
               KNOWN_BADGES[slug] = {
                 name: data.name || slug,
                 description: data.description || '',
-                image: data.image || '',
+                image:
+                  prevImg && /^data:/i.test(prevImg)
+                    ? prevImg
+                    : normalizeBadgeAssetPath(data.image || '') || `/images/badges/${slug}.png`,
                 criteria: data.criteria || { narrative: '' },
                 tags: data.tags || [],
                 style: data.style || 'google',
@@ -2394,6 +2568,7 @@
 
     function handleBadgeFileInput(event) {
       const file = event.target.files?.[0];
+      if (event.target) event.target.value = '';
       if (file) processBadgeJsonFile(file);
     }
 
@@ -2403,10 +2578,11 @@
       reader.onload = (ev) => {
         try {
           const data = JSON.parse(String(ev.target.result || '{}'));
+          const normImg = normalizeBadgeAssetPath(data.image || '') || `/images/badges/${slug}.png`;
           const badgeObj = {
             name: data.name || slug,
             description: data.description || '',
-            image: data.image ? './public' + data.image : '',
+            image: normImg,
             criteria: data.criteria || { narrative: '' },
             tags: data.tags || [],
             style: data.style || 'google',
@@ -2475,7 +2651,7 @@
           : {
               name: rawBadgeVal || selectedBadgeId.replace(/-/g, ' ').toUpperCase(),
               description: 'Certificado digital oficial emitido por GDG on Campus Universidad de Huelva.',
-              image: './public/images/gdgoc-uhu-logo.jpg',
+              image: '/images/gdgoc-uhu-logo.jpg',
               criteria: { narrative: 'Otorgado por completar satisfactoriamente las actividades del evento.' },
               tags: ['GDGoC UHU', 'Open Badges 2.0 & 3.0'],
               style: effectiveStyle,
@@ -2507,27 +2683,12 @@
       if (issueDateEl) issueDateEl.textContent = formattedDate;
 
       const badgeImgEl = document.getElementById('dp-badge-img');
-      if (badgeInfo.image) {
-        badgeImgEl.style.display = '';
-        const rawImg = String(badgeInfo.image);
-        if (rawImg.startsWith('/images/')) {
-          if (window.location.protocol === 'file:') {
-            badgeImgEl.onerror = function () {
-              this.onerror = null;
-              this.src = 'https://gdguhu.com' + rawImg;
-            };
-            badgeImgEl.src = './public' + rawImg;
-          } else {
-            badgeImgEl.onerror = function () {
-              this.onerror = null;
-              this.src = 'https://gdguhu.com' + rawImg;
-            };
-            badgeImgEl.src = rawImg;
-          }
-        } else {
-          badgeImgEl.src = rawImg;
-        }
-      }
+      const fallbackPath = selectedBadgeId ? `/images/badges/${selectedBadgeId}.png` : '/images/gdgoc-uhu-logo.jpg';
+      setImageWithFallbacks(
+        badgeImgEl,
+        badgeInfo.image || fallbackPath,
+        badgeInfo.image ? '/images/gdgoc-uhu-logo.jpg' : undefined,
+      );
 
       // Tags
       const tagsContainer = document.getElementById('dp-tags-row');
@@ -2913,11 +3074,28 @@
 
     function updateBadgePreview() {
       const obj = buildNewBadgeObject();
+      const slug = getCurrentBadgeCreatorSlug();
       document.getElementById('badge-json-output').textContent = JSON.stringify(obj, null, 2);
+
+      const nameEl = document.getElementById('badge-creator-preview-name');
+      const slugEl = document.getElementById('badge-creator-preview-slug');
+      const descEl = document.getElementById('badge-creator-preview-desc');
+      const logoEl = document.getElementById('badge-creator-logo-img');
+      if (nameEl) nameEl.textContent = obj.name || 'Nueva badge';
+      if (slugEl) slugEl.textContent = slug;
+      if (descEl) descEl.textContent = obj.description || '';
+
+      const knownImg = KNOWN_BADGES[slug]?.image;
+      const previewImg =
+        knownImg && /^data:/i.test(knownImg)
+          ? knownImg
+          : normalizeBadgeAssetPath(obj.image) || knownImg || `/images/badges/${slug}.png`;
+      setImageWithFallbacks(logoEl, previewImg, '/images/gdgoc-uhu-logo.jpg');
     }
 
     function previewLocalBadgeLogo(event) {
       const file = event.target.files?.[0];
+      if (event.target) event.target.value = '';
       if (!file) return;
       const slug = getCurrentBadgeCreatorSlug();
       const reader = new FileReader();
@@ -2925,10 +3103,17 @@
         const dataUrl = String(ev.target.result || '');
         const obj = buildNewBadgeObject();
         saveCustomBadgeToMemory(slug, { ...obj, image: dataUrl });
-        document.getElementById('dp-badge-img').src = dataUrl;
+        setImageWithFallbacks(document.getElementById('dp-badge-img'), dataUrl, '/images/gdgoc-uhu-logo.jpg');
+        setImageWithFallbacks(document.getElementById('badge-creator-logo-img'), dataUrl, '/images/gdgoc-uhu-logo.jpg');
         showToast('✅ Logo cargado en memoria para la vista previa.');
       };
       reader.readAsDataURL(file);
+    }
+
+    function resolveCreatorMemoryImage(slug, obj) {
+      const knownImg = KNOWN_BADGES[slug]?.image;
+      if (knownImg && /^data:/i.test(knownImg)) return knownImg;
+      return normalizeBadgeAssetPath(obj.image) || knownImg || `/images/badges/${slug}.png`;
     }
 
     function downloadBadgePublishFolderUncompressed() {
@@ -2936,7 +3121,7 @@
       const obj = buildNewBadgeObject();
       saveCustomBadgeToMemory(slug, {
         ...obj,
-        image: KNOWN_BADGES[slug]?.image || obj.image,
+        image: resolveCreatorMemoryImage(slug, obj),
       });
       const bundle = {
         version: 2,
@@ -2956,7 +3141,7 @@
       const obj = buildNewBadgeObject();
       saveCustomBadgeToMemory(slug, {
         ...obj,
-        image: KNOWN_BADGES[slug]?.image || obj.image,
+        image: resolveCreatorMemoryImage(slug, obj),
       });
       const content = JSON.stringify(obj, null, 2);
       const blob = new Blob([content], { type: 'application/json' });
@@ -2969,7 +3154,7 @@
       const obj = buildNewBadgeObject();
       saveCustomBadgeToMemory(slug, {
         ...obj,
-        image: KNOWN_BADGES[slug]?.image || obj.image,
+        image: resolveCreatorMemoryImage(slug, obj),
       });
       populateBadgeSelectDropdown(slug);
       onGenericStyleChange(obj.style, false);
@@ -3036,6 +3221,10 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => el.classList.remove('show'), 4000);
     }
+
+    // Inicializar logos estáticos con resolución inteligente local/online (0 errores 404 al abrir online)
+    setImageWithFallbacks(document.getElementById('header-brand-logo'), '/images/gdgoc-uhu-logo.jpg');
+    setImageWithFallbacks(document.getElementById('dp-org-logo-img'), '/images/gdgoc-uhu-logo-rounded.png', '/images/gdgoc-uhu-logo.jpg');
 
     // Inicializar al abrir (con el desplegable de ID de la badge sin nada preseleccionado)
     populateBadgeSelectDropdown('');
