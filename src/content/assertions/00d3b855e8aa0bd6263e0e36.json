@@ -1,0 +1,12 @@
+{
+  "recipient": {
+    "name": "Enrique Bueno López",
+    "identity": "sha256$f5c305833604b19ceca3357c5aee5761456c0c973c0d7d0d7f94319ed37655a4",
+    "hashed": true,
+    "type": "email",
+    "salt": "gdgoc-uhu-salt-2026"
+  },
+  "badgeId": "academia-gemini-notebook",
+  "role": "Segundo puesto",
+  "issuedOn": "2026-12-14T22:23:11.361Z"
+}

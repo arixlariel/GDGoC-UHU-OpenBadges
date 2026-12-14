@@ -1,0 +1,12 @@
+{
+  "recipient": {
+    "name": "Juan Iglesias Ojeda",
+    "identity": "sha256$2b51bb4bc0aab3e21436c848a50741fb99b643eaf2f5c9df1c0e58114ea3a219",
+    "hashed": true,
+    "type": "email",
+    "salt": "gdgoc-uhu-salt-2026"
+  },
+  "badgeId": "academia-gemini-notebook",
+  "role": "Primer puesto",
+  "issuedOn": "2026-12-14T22:23:11.361Z"
+}
