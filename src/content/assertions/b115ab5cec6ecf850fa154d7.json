@@ -1,0 +1,12 @@
+{
+  "recipient": {
+    "name": "Eduardo de la Rosa Muñoz",
+    "identity": "sha256$12c87a38f7211533ae06a740dc4ea83b9c113ba02ba1e11aa01f1723ca5c37d8",
+    "hashed": true,
+    "type": "email",
+    "salt": "gdgoc-uhu-salt-2026"
+  },
+  "badgeId": "academia-gemini-notebook",
+  "role": "Asistente",
+  "issuedOn": "2026-12-14T22:18:39.821Z"
+}

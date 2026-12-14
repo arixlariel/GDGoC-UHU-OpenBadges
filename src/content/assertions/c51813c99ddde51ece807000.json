@@ -1,0 +1,12 @@
+{
+  "recipient": {
+    "name": "Rubén Sánchez Román",
+    "identity": "sha256$a3163e6bd16f38424301478170122e2def1daca87c98c6dd20d5c1cb2befdc1f",
+    "hashed": true,
+    "type": "email",
+    "salt": "gdgoc-uhu-salt-2026"
+  },
+  "badgeId": "academia-gemini-notebook",
+  "role": "Tercer puesto",
+  "issuedOn": "2026-12-14T22:18:39.821Z"
+}

@@ -1,0 +1,12 @@
+{
+  "recipient": {
+    "name": "Marta Vargas Espino",
+    "identity": "sha256$ac5e5db8dd64b0672df932ed41defbc026b416c3853ec7163aa196614eb83d13",
+    "hashed": true,
+    "type": "email",
+    "salt": "gdgoc-uhu-salt-2026"
+  },
+  "badgeId": "academia-gemini-notebook",
+  "role": "Asistente",
+  "issuedOn": "2026-12-14T22:18:39.821Z"
+}

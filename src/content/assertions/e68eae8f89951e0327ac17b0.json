@@ -1,0 +1,12 @@
+{
+  "recipient": {
+    "name": "Naiara Marín Barriga",
+    "identity": "sha256$05f8664e3c128bb625faf03c904641d8ac79e6280d34dd19a54e7ccfc0f71a3a",
+    "hashed": true,
+    "type": "email",
+    "salt": "gdgoc-uhu-salt-2026"
+  },
+  "badgeId": "academia-gemini-notebook",
+  "role": "Tercer puesto",
+  "issuedOn": "2026-12-14T22:18:39.821Z"
+}

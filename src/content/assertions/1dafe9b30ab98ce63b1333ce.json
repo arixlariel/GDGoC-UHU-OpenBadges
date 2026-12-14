@@ -1,0 +1,12 @@
+{
+  "recipient": {
+    "name": "Manuel Garrido Ortiz",
+    "identity": "sha256$fd2f195a0059819539280e5a2651282f72c4bec9bf4046fa9d65a49dd92bdc5f",
+    "hashed": true,
+    "type": "email",
+    "salt": "gdgoc-uhu-salt-2026"
+  },
+  "badgeId": "academia-gemini-notebook",
+  "role": "Asistente",
+  "issuedOn": "2026-12-14T22:18:39.821Z"
+}

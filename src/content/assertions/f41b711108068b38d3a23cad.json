@@ -1,0 +1,12 @@
+{
+  "recipient": {
+    "name": "Javier Moreno",
+    "identity": "sha256$473fa9408ae0d351cc4dddf4f49e59599ef7440d4d4420d537d1637a1d06a950",
+    "hashed": true,
+    "type": "email",
+    "salt": "gdgoc-uhu-salt-2026"
+  },
+  "badgeId": "academia-gemini-notebook",
+  "role": "Asistente",
+  "issuedOn": "2026-12-14T22:18:39.821Z"
+}

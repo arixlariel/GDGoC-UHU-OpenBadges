@@ -1,0 +1,12 @@
+{
+  "recipient": {
+    "name": "Alejandro Navarro Contreras",
+    "identity": "sha256$12108ae80b5ecb56706730180225ef1fdaff6894d0e3a906827e0357e43f217c",
+    "hashed": true,
+    "type": "email",
+    "salt": "gdgoc-uhu-salt-2026"
+  },
+  "badgeId": "academia-gemini-notebook",
+  "role": "Segundo puesto",
+  "issuedOn": "2026-12-14T22:18:39.821Z"
+}

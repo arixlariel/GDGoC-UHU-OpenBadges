@@ -1,0 +1,12 @@
+{
+  "recipient": {
+    "name": "Emanuel Carranza Hermoso",
+    "identity": "sha256$c64952e9fccd436026e705abfd2d2c0b18abb15342665a6dcb03a4b73b3eb8c0",
+    "hashed": true,
+    "type": "email",
+    "salt": "gdgoc-uhu-salt-2026"
+  },
+  "badgeId": "academia-gemini-notebook",
+  "role": "Primer puesto",
+  "issuedOn": "2026-12-14T22:18:39.821Z"
+}

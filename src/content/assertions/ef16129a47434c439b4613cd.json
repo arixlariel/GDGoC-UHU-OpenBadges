@@ -1,0 +1,12 @@
+{
+  "recipient": {
+    "name": "Diego Rosa Pérez",
+    "identity": "sha256$e71de4e516090c8b463f17b01299a9ec750505b5455368314f3762a4cb391cd8",
+    "hashed": true,
+    "type": "email",
+    "salt": "gdgoc-uhu-salt-2026"
+  },
+  "badgeId": "academia-gemini-notebook",
+  "role": "Asistente",
+  "issuedOn": "2026-12-14T22:18:39.821Z"
+}

@@ -1,0 +1,12 @@
+{
+  "recipient": {
+    "name": "Guillermo Rodriguez Rodriguez",
+    "identity": "sha256$98afeb332ae4f7bf80879314ebc2d5e6c6fa8955c7d16ef8eb01ec1ff0379b4e",
+    "hashed": true,
+    "type": "email",
+    "salt": "gdgoc-uhu-salt-2026"
+  },
+  "badgeId": "academia-gemini-notebook",
+  "role": "Asistente",
+  "issuedOn": "2026-12-14T22:18:39.821Z"
+}

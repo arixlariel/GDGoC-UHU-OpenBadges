@@ -1,0 +1,12 @@
+{
+  "recipient": {
+    "name": "Blanca",
+    "identity": "sha256$b4d47853b11d5535e1596cfc4e4836e403f7e08a7cf145625beca92bdd9e19c8",
+    "hashed": true,
+    "type": "email",
+    "salt": "gdgoc-uhu-salt-2026"
+  },
+  "badgeId": "academia-gemini-notebook",
+  "role": "Tercer puesto",
+  "issuedOn": "2026-12-14T22:18:39.821Z"
+}

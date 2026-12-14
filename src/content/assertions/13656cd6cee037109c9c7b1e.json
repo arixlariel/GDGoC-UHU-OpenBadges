@@ -1,0 +1,12 @@
+{
+  "recipient": {
+    "name": "Sergio Salas Domenech",
+    "identity": "sha256$3072a7a17fb0eff963011112ceb0a9f09774e57f16b9ad86046d67a691b0ec7b",
+    "hashed": true,
+    "type": "email",
+    "salt": "gdgoc-uhu-salt-2026"
+  },
+  "badgeId": "academia-gemini-notebook",
+  "role": "Asistente",
+  "issuedOn": "2026-12-14T22:18:39.821Z"
+}

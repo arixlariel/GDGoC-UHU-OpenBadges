@@ -1,0 +1,12 @@
+{
+  "recipient": {
+    "name": "Alejandro Calero López",
+    "identity": "sha256$9214261d014c3b22fa9a063ab75f13591ca3495b39248ee085eae612aecc1857",
+    "hashed": true,
+    "type": "email",
+    "salt": "gdgoc-uhu-salt-2026"
+  },
+  "badgeId": "academia-gemini-notebook",
+  "role": "Asistente",
+  "issuedOn": "2026-12-14T22:18:39.821Z"
+}

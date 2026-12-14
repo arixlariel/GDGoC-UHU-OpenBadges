@@ -1,0 +1,12 @@
+{
+  "recipient": {
+    "name": "Ángela Camino Bellido",
+    "identity": "sha256$8db671342728dc2919c271c1a6da80bc116e6d56e5749a15a114315ff9832201",
+    "hashed": true,
+    "type": "email",
+    "salt": "gdgoc-uhu-salt-2026"
+  },
+  "badgeId": "academia-gemini-notebook",
+  "role": "Asistente",
+  "issuedOn": "2026-12-14T22:18:39.821Z"
+}

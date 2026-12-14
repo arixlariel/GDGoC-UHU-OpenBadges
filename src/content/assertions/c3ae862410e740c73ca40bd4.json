@@ -1,0 +1,12 @@
+{
+  "recipient": {
+    "name": "Miriam el Yaddoune Mahraz",
+    "identity": "sha256$1ddeea5a497ead4aa220e68e8a6ab92fc4be7f79ff158546b188558be8bd0915",
+    "hashed": true,
+    "type": "email",
+    "salt": "gdgoc-uhu-salt-2026"
+  },
+  "badgeId": "academia-gemini-notebook",
+  "role": "Asistente",
+  "issuedOn": "2026-12-14T22:18:39.821Z"
+}

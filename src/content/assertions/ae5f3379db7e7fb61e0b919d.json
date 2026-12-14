@@ -1,0 +1,12 @@
+{
+  "recipient": {
+    "name": "Lucía Roca Beltrán",
+    "identity": "sha256$b2eab0b2ad0e2e4c28ae979e01680f53d68baf5da9faebf064c43f4ee4726480",
+    "hashed": true,
+    "type": "email",
+    "salt": "gdgoc-uhu-salt-2026"
+  },
+  "badgeId": "academia-gemini-notebook",
+  "role": "Asistente",
+  "issuedOn": "2026-12-14T22:18:39.821Z"
+}

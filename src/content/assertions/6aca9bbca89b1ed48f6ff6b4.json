@@ -1,0 +1,12 @@
+{
+  "recipient": {
+    "name": "Rafael Gordillo",
+    "identity": "sha256$4385f0e77f66bf1ad0b06ce96baa3ee65d5ef5fae3f5b7567e67eb25af466a11",
+    "hashed": true,
+    "type": "email",
+    "salt": "gdgoc-uhu-salt-2026"
+  },
+  "badgeId": "academia-gemini-notebook",
+  "role": "Asistente",
+  "issuedOn": "2026-12-14T22:18:39.821Z"
+}

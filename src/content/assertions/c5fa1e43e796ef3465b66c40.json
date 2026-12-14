@@ -1,0 +1,12 @@
+{
+  "recipient": {
+    "name": "Estefanía Suárez Soto",
+    "identity": "sha256$a9936b52c447889c5888a121eae3a3977e8126b47706964c2aadf8db2277a00d",
+    "hashed": true,
+    "type": "email",
+    "salt": "gdgoc-uhu-salt-2026"
+  },
+  "badgeId": "academia-gemini-notebook",
+  "role": "Asistente",
+  "issuedOn": "2026-12-14T22:18:39.821Z"
+}

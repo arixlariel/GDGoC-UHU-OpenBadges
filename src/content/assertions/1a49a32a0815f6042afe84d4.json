@@ -1,0 +1,12 @@
+{
+  "recipient": {
+    "name": "Elard Leonel Vargas Cueto",
+    "identity": "sha256$65983f7b1d6fad9ef35d75bcdb468719c9df8937edf8ef53fab2cdffbcdbb5a6",
+    "hashed": true,
+    "type": "email",
+    "salt": "gdgoc-uhu-salt-2026"
+  },
+  "badgeId": "academia-gemini-notebook",
+  "role": "Asistente",
+  "issuedOn": "2026-12-14T22:18:39.821Z"
+}

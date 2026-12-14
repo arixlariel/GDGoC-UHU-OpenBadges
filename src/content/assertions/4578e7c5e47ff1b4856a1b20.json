@@ -1,0 +1,12 @@
+{
+  "recipient": {
+    "name": "Daniel de la Rosa Naranjo",
+    "identity": "sha256$6bb68ce3b4bc6ef8527f85560d9571d7cb3f7bd90931d9dccc8bad388c422b90",
+    "hashed": true,
+    "type": "email",
+    "salt": "gdgoc-uhu-salt-2026"
+  },
+  "badgeId": "academia-gemini-notebook",
+  "role": "Asistente",
+  "issuedOn": "2026-12-14T22:18:39.821Z"
+}

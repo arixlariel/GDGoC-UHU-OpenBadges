@@ -1,0 +1,12 @@
+{
+  "recipient": {
+    "name": "Fátima Fernández Franco",
+    "identity": "sha256$6912b1923155f4c228712797bc7e040053f23d057522f6f3761aca56ab161598",
+    "hashed": true,
+    "type": "email",
+    "salt": "gdgoc-uhu-salt-2026"
+  },
+  "badgeId": "academia-gemini-notebook",
+  "role": "Asistente",
+  "issuedOn": "2026-12-14T22:18:39.821Z"
+}

@@ -1,0 +1,12 @@
+{
+  "recipient": {
+    "name": "Álvaro González Santana",
+    "identity": "sha256$40404ca767bd71f6f5346f3c377345bd6a9c6093a181b77a50f8f6f415f7a9e6",
+    "hashed": true,
+    "type": "email",
+    "salt": "gdgoc-uhu-salt-2026"
+  },
+  "badgeId": "academia-gemini-notebook",
+  "role": "Asistente",
+  "issuedOn": "2026-12-14T22:18:39.821Z"
+}
