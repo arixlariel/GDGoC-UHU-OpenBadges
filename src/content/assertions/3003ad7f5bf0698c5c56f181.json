@@ -1,0 +1,12 @@
+{
+  "recipient": {
+    "name": "Álvaro Vázquez González",
+    "identity": "sha256$97d8bfada30add5313ea21c4fac74b2c52824ed892fac3a35fc40c1fdbe59a13",
+    "hashed": true,
+    "type": "email",
+    "salt": "gdgoc-uhu-salt-2026"
+  },
+  "badgeId": "academia-gemini-notebook",
+  "role": "Segundo puesto",
+  "issuedOn": "2026-12-15T19:10:20.156Z"
+}
