@@ -118,8 +118,8 @@ jobs:
         run: |
           node scripts/process-publish.mjs
 
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config --global user.name "arixlariel"
+          git config --global user.email "arielbustilloleon@gmail.com"
           git add -u .
           git add -A src/content/badges/ src/content/assertions/
           if ! git diff --staged --quiet; then
